@@ -13,6 +13,11 @@
 #
 # Mark Riordan  2026-11-28
 
+BEGIN {
+	bPrependIndex = 1
+	nextIndex = 1
+}
+
 function parseLine(line,  sepPos, leftSide) {
 	sepPos = index(line, ":")
 	if (sepPos == 0) {
@@ -37,7 +42,12 @@ function computeFilename(charName,  idx, filename) {
 	gsub(/[^a-z]/, "", charName)
 	idx = aryNumLinesPerChar[charName] + 1
 	aryNumLinesPerChar[charName] = idx
-	filename = sprintf("%s%2.2d.txt", charName, idx)
+	if(bPrependIndex) {
+		filename = sprintf("script-%-2.2d-%s%2.2d.txt", nextIndex, charName, idx)
+	} else {
+		filename = sprintf("%s%2.2d.txt", charName, idx)
+	}
+	nextIndex++
 	return filename
 }
 
@@ -48,7 +58,15 @@ function computeFilename(charName,  idx, filename) {
 		#speech = "... " speech
 		print speech > filename
 		close(filename)
+		if(length(filenames) > 0) {
+			filenames = filenames " "
+		}
+		filenames = filenames filename
     }
 }
 
-
+END {
+	if(length(filenames) > 0) {
+		print "Generated files: " filenames
+	}
+}	
