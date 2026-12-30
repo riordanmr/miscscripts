@@ -42,4 +42,5 @@ luac.out
 *.hex
 
 j
+*.svg
 
