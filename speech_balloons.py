@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate 1,280 SVG speech balloons.
+"""Generate SVG speech balloons.
 
 Run ``python3 speech_balloons.py [output_directory]``. The default output
-directory is ``speech_balloons``; existing SVG files are not overwritten.
+directory is ``speech_balloons``; matching existing SVG files are overwritten.
 Each file name identifies the body dimensions, tail edge, position (1-8,
 left to right), tail direction, and stroke width.
 """
@@ -12,7 +12,7 @@ from pathlib import Path
 
 
 HEIGHT = 240
-WIDTHS = range(240, 601, 40)
+WIDTHS = range(240, 881, 40)
 STROKES = (2, 4, 6, 8)
 RADIUS = 36
 TAIL_HALF_WIDTH = 16
@@ -91,7 +91,7 @@ def main():
                             f"{direction}_stroke{stroke}.svg"
                         )
                         output = args.output_directory / filename
-                        with output.open("x", encoding="utf-8") as svg_file:
+                        with output.open("w", encoding="utf-8") as svg_file:
                             svg_file.write(
                                 balloon_svg(width, edge, position, direction, stroke)
                             )
